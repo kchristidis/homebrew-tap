@@ -1,6 +1,6 @@
 cask "snaplog" do
   version "1.0,2"
-  sha256 "f1b0d71c84b01b4aef17f7f477ee302c950d1b3ed1be09244d55d45f517e9aca"
+  sha256 "34a8c4ad616fa643c22abd67731d70317986e371d657550c7d6a917316011638"
 
   url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version.csv.first}-#{version.csv.second}/Snaplog-#{version.csv.first}-#{version.csv.second}.dmg",
       verified: "github.com/kchristidis/snaplog-releases/"
