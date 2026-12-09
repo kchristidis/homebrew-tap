@@ -2,8 +2,7 @@ cask "snaplog" do
   version "1.0,2"
   sha256 "fad66cba1059116d2095eff5fb3f17dba03370ef2d42d50b25a732868492d988"
 
-  url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version.csv.first}-#{version.csv.second}/Snaplog-#{version.csv.first}-#{version.csv.second}.dmg",
-      verified: "github.com/kchristidis/snaplog-releases/"
+  url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version.csv.first}-#{version.csv.second}/Snaplog-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Snaplog"
   desc "Screenshot tool that saves the text and source of every capture"
   homepage "https://kostas.net/snaplog/"
