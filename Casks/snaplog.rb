@@ -1,18 +1,15 @@
 cask "snaplog" do
-  version "1.0,fe493d9"
-  sha256 "00e113cbce6b1099264b1af2fe0259a875b697ddbff8f4f73564d53b2ace2b89"
+  version "1.0.1"
+  sha256 "5a8f813b1ee671d33110cdb53dd2dde53ce1d3dadf0026e22d496b307088ebf0"
 
-  url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version.csv.first}-#{version.csv.second}/Snaplog-#{version.csv.first}-#{version.csv.second}.dmg"
+  url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version}/Snaplog-#{version}.dmg"
   name "Snaplog"
   desc "Screenshot tool that saves the text and source of every capture"
   homepage "https://kostas.net/snaplog/"
 
   livecheck do
     url "https://github.com/kchristidis/snaplog-releases/releases/latest/download/appcast.xml"
-    strategy :sparkle do |item|
-      match = item.url&.match(/Snaplog-(\d+(?:\.\d+)+)-(\h{7})\.dmg/i)
-      "#{match[1]},#{match[2]}" if match
-    end
+    strategy :sparkle, &:short_version
   end
 
   auto_updates true
