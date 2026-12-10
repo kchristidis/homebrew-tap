@@ -1,6 +1,6 @@
 cask "snaplog" do
-  version "1.0,2"
-  sha256 "fad66cba1059116d2095eff5fb3f17dba03370ef2d42d50b25a732868492d988"
+  version "1.0,fe493d9"
+  sha256 "00e113cbce6b1099264b1af2fe0259a875b697ddbff8f4f73564d53b2ace2b89"
 
   url "https://github.com/kchristidis/snaplog-releases/releases/download/v#{version.csv.first}-#{version.csv.second}/Snaplog-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Snaplog"
@@ -10,7 +10,8 @@ cask "snaplog" do
   livecheck do
     url "https://github.com/kchristidis/snaplog-releases/releases/latest/download/appcast.xml"
     strategy :sparkle do |item|
-      "#{item.short_version},#{item.version}"
+      match = item.url&.match(/Snaplog-(\d+(?:\.\d+)+)-(\h{7})\.dmg/i)
+      "#{match[1]},#{match[2]}" if match
     end
   end
 
